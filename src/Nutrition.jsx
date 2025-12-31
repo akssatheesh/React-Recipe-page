@@ -1,6 +1,25 @@
 import React from "react";
 
 const Nutrition = () => {
+  const nutrients = [
+    {
+      name: `Calories`,
+      amount: `277Kcal`,
+    },
+    {
+      name: `Carbs`,
+      amount: `0g`,
+    },
+    {
+      name: `Protein`,
+      amount: `20g`,
+    },
+    {
+      name: `Fat`,
+      amount: `22g`,
+    },
+  ];
+
   return (
     <section className="sections">
       <h2>Nutrition</h2>
@@ -9,22 +28,16 @@ const Nutrition = () => {
         additional fillings.
       </p>
       <table id="nutrients">
-        <tr>
-          <td className="items">Calories</td>
-          <td className="grams">277kcal</td>
-        </tr>
-        <tr>
-          <td className="items">Carbs</td>
-          <td className="grams">0g</td>
-        </tr>
-        <tr>
-          <td className="items">Protein</td>
-          <td className="grams">20g</td>
-        </tr>
-        <tr>
-          <td className="items">Fat</td>
-          <td className="grams">22g</td>
-        </tr>
+        <tbody>
+          {nutrients.map((nutrient, index) => {
+            return (
+              <tr key={index}>
+                <td className="items">{nutrient.name}</td>
+                <td className="grams">{nutrient.amount}</td>
+              </tr>
+            );
+          })}
+        </tbody>
       </table>
     </section>
   );
